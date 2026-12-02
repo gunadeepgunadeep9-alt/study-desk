@@ -1,0 +1,6 @@
+{
+  "name": "StudyDesk",
+  "description": "A clean, responsive study planner web application for college students to organize study tasks, assignments, and exam preparation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

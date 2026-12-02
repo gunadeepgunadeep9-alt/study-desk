@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyDesk — College Study Planner</title>
+    <meta
+      name="description"
+      content="A clean, responsive study planner web application for college students to organize study tasks, assignments, and exam preparation."
+    />
+    <meta property="og:title" content="StudyDesk — College Study Planner" />
+    <meta
+      property="og:description"
+      content="A clean, responsive study planner web application for college students to organize study tasks, assignments, and exam preparation."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand" id="brand-link">StudyDesk</a>
+
+        <nav class="topbar-nav" aria-label="Task filters">
+          <a href="#tasks-section" class="nav-link is-active" data-nav-filter="all">All Tasks</a>
+          <a href="#tasks-section" class="nav-link" data-nav-filter="pending">Pending</a>
+          <a href="#tasks-section" class="nav-link" data-nav-filter="completed">Completed</a>
+          <a href="#task-form-section" class="nav-link" id="nav-planner-link">Task Form</a>
+        </nav>
+
+        <div class="topbar-action">
+          <button type="button" class="btn btn-primary" id="header-new-task-btn">
+            Add Task
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page" id="top">
+      <section class="page-intro" aria-label="Study overview">
+        <div class="page-intro-text">
+          <h1>Semester Study Planner</h1>
+          <p>Organize coursework, assignments, and exam preparation in one workspace.</p>
+        </div>
+        <div class="page-date" id="today-date"></div>
+      </section>
+
+      <section class="summary-strip" aria-label="Task summary">
+        <div class="summary-item">
+          <span class="summary-label">Total Tasks</span>
+          <span class="summary-value" id="stat-total">0</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Completed Tasks</span>
+          <span class="summary-value summary-value-complete" id="stat-completed">0</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Pending Tasks</span>
+          <span class="summary-value summary-value-pending" id="stat-pending">0</span>
+        </div>
+        <div class="summary-item summary-item-progress">
+          <div class="progress-header">
+            <span class="summary-label">Completion Rate</span>
+            <span class="progress-percent" id="stat-rate">0%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <aside class="form-panel" id="task-form-section" aria-labelledby="form-heading">
+          <div class="panel-header">
+            <h2 id="form-heading">Create Study Task</h2>
+            <p id="form-subtitle">Add an assignment, reading, or exam prep item.</p>
+          </div>
+
+          <form id="task-form" novalidate>
+            <input type="hidden" id="task-id" />
+
+            <div class="field">
+              <label for="task-title">
+                Task Title <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="task-title"
+                name="title"
+                placeholder="e.g., Review Linear Algebra Chapter 4"
+                maxlength="120"
+                autocomplete="off"
+                required
+              />
+              <span class="field-error" id="error-title" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="task-description">Description</label>
+              <textarea
+                id="task-description"
+                name="description"
+                rows="3"
+                maxlength="400"
+                placeholder="Notes, chapters to cover, or key deliverables"
+              ></textarea>
+              <span class="field-error" id="error-description" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="task-subject">
+                Subject <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <select id="task-subject" name="subject" required>
+                <option value="">Select a subject</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Biology">Biology</option>
+                <option value="Economics">Economics</option>
+                <option value="Engineering">Engineering</option>
+                <option value="History">History</option>
+                <option value="Literature">Literature</option>
+                <option value="Psychology">Psychology</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="field-error" id="error-subject" role="alert"></span>
+            </div>
+
+            <div class="field is-hidden" id="custom-subject-field">
+              <label for="task-custom-subject">
+                Custom Subject Name <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="task-custom-subject"
+                name="customSubject"
+                placeholder="e.g., Philosophy"
+                maxlength="60"
+                autocomplete="off"
+              />
+              <span class="field-error" id="error-custom-subject" role="alert"></span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="task-deadline">
+                  Deadline <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input type="date" id="task-deadline" name="deadline" required />
+                <span class="field-error" id="error-deadline" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="task-priority">
+                  Priority <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <select id="task-priority" name="priority" required>
+                  <option value="High">High</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+                <span class="field-error" id="error-priority" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+                Add Task
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary btn-full is-hidden"
+                id="cancel-edit-btn"
+              >
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="tasks-panel" id="tasks-section" aria-labelledby="tasks-heading">
+          <div class="tasks-header">
+            <div class="tasks-title-group">
+              <h2 id="tasks-heading">Study Tasks</h2>
+              <span class="tasks-count" id="visible-count">0 shown</span>
+            </div>
+
+            <div class="view-toggle" role="group" aria-label="Display layout">
+              <button
+                type="button"
+                class="view-btn is-active"
+                data-view="cards"
+                aria-pressed="true"
+              >
+                Cards
+              </button>
+              <button
+                type="button"
+                class="view-btn"
+                data-view="table"
+                aria-pressed="false"
+              >
+                Table
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-tabs" role="tablist" aria-label="Filter by completion status">
+              <button
+                type="button"
+                class="filter-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-filter="all"
+              >
+                All Tasks <span class="tab-count" id="count-all">0</span>
+              </button>
+              <button
+                type="button"
+                class="filter-tab"
+                role="tab"
+                aria-selected="false"
+                data-filter="pending"
+              >
+                Pending Tasks <span class="tab-count" id="count-pending">0</span>
+              </button>
+              <button
+                type="button"
+                class="filter-tab"
+                role="tab"
+                aria-selected="false"
+                data-filter="completed"
+              >
+                Completed Tasks <span class="tab-count" id="count-completed">0</span>
+              </button>
+            </div>
+
+            <div class="toolbar-controls">
+              <label class="sr-only" for="search-input">Search tasks</label>
+              <input
+                type="search"
+                id="search-input"
+                class="control-input"
+                placeholder="Search title, subject, or notes..."
+                autocomplete="off"
+              />
+
+              <label class="sr-only" for="subject-filter">Filter by subject</label>
+              <select id="subject-filter" class="control-select">
+                <option value="all">All Subjects</option>
+              </select>
+
+              <label class="sr-only" for="sort-select">Sort tasks</label>
+              <select id="sort-select" class="control-select">
+                <option value="deadline-asc">Deadline (Soonest)</option>
+                <option value="priority-desc">Priority (High to Low)</option>
+                <option value="newest">Recently Added</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="tasks-container" class="tasks-container" aria-live="polite"></div>
+
+          <div id="empty-state" class="empty-state is-hidden">
+            <h3 id="empty-title">No study tasks yet</h3>
+            <p id="empty-message">
+              Create your first assignment or exam review task using the form to start tracking your semester progress.
+            </p>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-primary" id="empty-primary-btn">
+                Create First Task
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary is-hidden"
+                id="empty-reset-btn"
+              >
+                Clear Filters
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>StudyDesk — Saved automatically in your browser.</span>
+        <button type="button" class="text-btn" id="clear-completed-btn">
+          Clear Completed Tasks
+        </button>
+      </div>
+    </footer>
+
+    <div
+      class="modal-backdrop is-hidden"
+      id="delete-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-description"
+    >
+      <div class="modal-card">
+        <h3 id="modal-title">Delete Task</h3>
+        <p id="modal-description">
+          Are you sure you want to delete this task? This action cannot be undone.
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="modal-cancel-btn">
+            Cancel
+          </button>
+          <button type="button" class="btn btn-danger" id="modal-confirm-btn">
+            Delete Task
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
